@@ -3,6 +3,7 @@ package dig
 import (
 	"fmt"
 
+	"github.com/teatang/go-lib-learning/config"
 	"go.uber.org/dig"
 )
 
@@ -121,10 +122,12 @@ type Config struct {
 
 // NewConfig 创建默认配置
 func NewConfig() *Config {
+	// 加载配置，使用.env中的值作为默认值
+	cfg := config.Load()
 	return &Config{
-		ServerName: "default-server",
-		Port:       8080,
-		Debug:      false,
+		ServerName: cfg.AppHost,
+		Port:       cfg.AppPort,
+		Debug:      cfg.AppDebug,
 	}
 }
 
@@ -152,9 +155,12 @@ func BasicExample() error {
 	container := dig.New()
 
 	// 注册依赖 - Provide 注册构造函数
+	// 加载配置
+	cfg := config.Load()
+
 	// 注册Database接口的实现
 	err := container.Provide(func() Database {
-		return &MySQLDatabase{Host: "localhost", Port: 3306}
+		return &MySQLDatabase{Host: cfg.MySQLHost, Port: cfg.MySQLPort}
 	})
 	if err != nil {
 		return fmt.Errorf("注册Database失败: %w", err)
@@ -162,7 +168,7 @@ func BasicExample() error {
 
 	// 注册Cache接口的实现
 	err = container.Provide(func() Cache {
-		return &RedisCacheImpl{Host: "localhost", Port: 6379}
+		return &RedisCacheImpl{Host: cfg.RedisHost, Port: cfg.RedisPort}
 	})
 	if err != nil {
 		return fmt.Errorf("注册Cache失败: %w", err)
@@ -398,11 +404,12 @@ func OptionalExample() error {
 // Scope可以创建子作用域，用于生命周期管理
 func ScopedExample() error {
 	container := dig.New()
+	cfg := config.Load()
 
 	// 注册数据库连接
 	err := container.Provide(func() *MySQLDatabase {
 		fmt.Println("创建MySQL连接")
-		return &MySQLDatabase{Host: "localhost", Port: 3306}
+		return &MySQLDatabase{Host: cfg.MySQLHost, Port: cfg.MySQLPort}
 	})
 	if err != nil {
 		return err
@@ -424,10 +431,11 @@ func ScopedExample() error {
 // 可以通过这种方式了解容器中的依赖关系
 func VisualizeDependencies() error {
 	container := dig.New()
+	cfg := config.Load()
 
 	// 注册一些依赖
-	container.Provide(func() *Config { return &Config{Port: 8080} })
-	container.Provide(func() *MySQLDatabase { return &MySQLDatabase{} })
+	container.Provide(func() *Config { return &Config{Port: cfg.AppPort} })
+	container.Provide(func() *MySQLDatabase { return &MySQLDatabase{Host: cfg.MySQLHost, Port: cfg.MySQLPort} })
 
 	// 打印容器状态
 	fmt.Println("容器创建成功，包含以下依赖:")
@@ -468,6 +476,7 @@ func (s *APIServer) Start() {
 
 func FullExample() error {
 	container := dig.New()
+	cfg := config.Load()
 
 	// 注册配置
 	err := container.Provide(NewConfig)
@@ -477,7 +486,7 @@ func FullExample() error {
 
 	// 注册数据库
 	err = container.Provide(func() Database {
-		return &MySQLDatabase{Host: "localhost", Port: 3306}
+		return &MySQLDatabase{Host: cfg.MySQLHost, Port: cfg.MySQLPort}
 	})
 	if err != nil {
 		return err
@@ -485,7 +494,7 @@ func FullExample() error {
 
 	// 注册缓存
 	err = container.Provide(func() Cache {
-		return &RedisCacheImpl{Host: "localhost", Port: 6379}
+		return &RedisCacheImpl{Host: cfg.RedisHost, Port: cfg.RedisPort}
 	})
 	if err != nil {
 		return err

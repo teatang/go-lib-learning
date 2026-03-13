@@ -10,12 +10,15 @@ This is a Go library learning project (`github.com/teatang/go-lib-learning`). Th
 
 ```
 .
-├── gorm/     # GORM ORM library learning code
-│   ├── gorm.go       # Main code (models, CRUD, transactions, associations)
+├── config/          # Configuration module (loads .env)
+├── gorm/            # GORM ORM library learning code
+│   ├── gorm.go      # Main code (models, CRUD, transactions, associations)
 │   └── gorm_test.go # Unit tests
-└── dig/      # Uber Dig dependency injection library learning code
-    ├── dig.go        # Main code (dependency injection examples)
-    └── dig_test.go   # Unit tests
+├── dig/             # Uber Dig dependency injection library learning code
+│   ├── dig.go       # Main code (dependency injection examples)
+│   └── dig_test.go  # Unit tests
+├── .env             # Environment variables (not committed)
+└── .env.example     # Environment variables template
 ```
 
 ## Common Commands

@@ -10,6 +10,9 @@
 ├── go.mod             # Go 模块定义
 ├── README.md          # 项目说明
 ├── LICENSE            # MIT 开源协议
+├── .env               # 环境配置文件（不被提交）
+├── .env.example       # 环境配置模板
+├── config/            # 配置加载模块
 ├── gorm/              # GORM 库学习代码
 │   ├── gorm.go        # GORM 主代码（模型、CRUD、事务、关联等）
 │   └── gorm_test.go   # GORM 单元测试
@@ -49,6 +52,33 @@ Dig 是 Uber 公司开发的依赖注入库，支持：
 ```bash
 go mod tidy
 ```
+
+### 配置
+
+项目使用 `.env` 文件存储配置。首次使用请复制配置模板：
+
+```bash
+cp .env.example .env
+```
+
+配置项说明：
+
+| 配置项 | 说明 | 默认值 |
+|--------|------|--------|
+| DB_TYPE | 数据库类型 | sqlite |
+| DB_PATH | 数据库路径 | :memory: |
+| MYSQL_HOST | MySQL主机 | localhost |
+| MYSQL_PORT | MySQL端口 | 3306 |
+| MYSQL_USER | MySQL用户名 | root |
+| MYSQL_PASSWORD | MySQL密码 | - |
+| MYSQL_DATABASE | MySQL数据库名 | test |
+| REDIS_HOST | Redis主机 | localhost |
+| REDIS_PORT | Redis端口 | 6379 |
+| APP_HOST | 应用主机 | 0.0.0.0 |
+| APP_PORT | 应用端口 | 8080 |
+| APP_DEBUG | 调试模式 | false |
+
+**注意**：`.env` 文件包含敏感信息，已加入 `.gitignore`，不会被提交到版本库。
 
 ### 运行测试
 

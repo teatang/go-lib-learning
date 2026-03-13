@@ -3,6 +3,7 @@ package gorm
 import (
 	"fmt"
 
+	"github.com/teatang/go-lib-learning/config"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )
@@ -63,9 +64,19 @@ type Post struct {
 // ============ 数据库连接 ============
 
 // NewDB 创建一个用于测试的SQLite内存数据库
+// NewDB 创建数据库连接，使用配置
 func NewDB() (*gorm.DB, error) {
-	// 使用SQLite内存数据库，方便测试
-	db, err := gorm.Open(sqlite.Open("file::memory:?cache=shared"), &gorm.Config{})
+	// 加载配置
+	cfg := config.Load()
+
+	// 根据配置创建数据库连接
+	var dsn string
+	if cfg.DBType == "sqlite" {
+		dsn = cfg.DBPath
+	}
+	// 可以扩展支持其他数据库...
+
+	db, err := gorm.Open(sqlite.Open(dsn), &gorm.Config{})
 	if err != nil {
 		return nil, fmt.Errorf("连接数据库失败: %w", err)
 	}
