@@ -11,9 +11,11 @@ This is a Go library learning project (`github.com/teatang/go-lib-learning`). Th
 ```
 .
 ├── gorm/     # GORM ORM library learning code
-│   └── gorm_test.go
+│   ├── gorm.go       # Main code (models, CRUD, transactions, associations)
+│   └── gorm_test.go # Unit tests
 └── dig/      # Uber Dig dependency injection library learning code
-    └── dig_test.go
+    ├── dig.go        # Main code (dependency injection examples)
+    └── dig_test.go   # Unit tests
 ```
 
 ## Common Commands

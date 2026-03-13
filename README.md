@@ -11,9 +11,11 @@
 ├── README.md          # 项目说明
 ├── LICENSE            # MIT 开源协议
 ├── gorm/              # GORM 库学习代码
-│   └── gorm_test.go  # GORM 单元测试和示例
+│   ├── gorm.go        # GORM 主代码（模型、CRUD、事务、关联等）
+│   └── gorm_test.go   # GORM 单元测试
 └── dig/               # Dig 库学习代码
-    └── dig_test.go    # Dig 单元测试和示例
+    ├── dig.go         # Dig 主代码（依赖注入示例）
+    └── dig_test.go    # Dig 单元测试
 ```
 
 ## 包含的库
@@ -27,7 +29,7 @@ GORM 是一个功能完善的 Go ORM 库，支持：
 - 钩子函数
 - 自动迁移
 
-详细接口说明和示例见 [gorm/gorm_test.go](gorm/gorm_test.go)
+详细接口说明和示例见 [gorm/gorm.go](gorm/gorm.go)，测试代码见 [gorm/gorm_test.go](gorm/gorm_test.go)
 
 ### 2. Dig
 
@@ -38,7 +40,7 @@ Dig 是 Uber 公司开发的依赖注入库，支持：
 - 依赖分组（Group）
 - 完整应用示例
 
-详细接口说明和示例见 [dig/dig_test.go](dig/dig_test.go)
+详细接口说明和示例见 [dig/dig.go](dig/dig.go)，测试代码见 [dig/dig_test.go](dig/dig_test.go)
 
 ## 快速开始
 
